@@ -1,5 +1,8 @@
 "use client";
 
+// AI assistance (CS50): Cursor helped with parts
+// of this dashboard implementation.
+
 import { AddApplicationModalComponent } from "@/module/applications/element/modals/add-application";
 import { useDashboardService } from "./dashboard.service";
 import { DashboardCountersComponent } from "./element/counters";
