@@ -1,6 +1,6 @@
 # Job Tracker
 
-#### Video Demo: [Add your YouTube video URL here]
+#### Video Demo: https://youtu.be/iSI-1losFUk
 
 #### Description:
 
@@ -20,7 +20,7 @@ The dashboard shows four counts: active applications, applications in progress, 
 
 ## Technologies Used
 
-The client uses Next.js, React, Tailwind CSS, HeroUI, TanStack Query, Zustand, Paraglide, React Hook Form, and Zod. The server uses NestJS, Prisma, PostgreSQL, and SMTP for verification email.
+The client uses Next.js, React, Tailwind CSS, HeroUI, TanStack Query, Zustand, Paraglide, React Hook Form, and Zod. The server uses NestJS, Prisma, and PostgreSQL. Verification email goes through the Brevo API.
 
 ## Project Structure
 
@@ -76,7 +76,7 @@ cd server
 docker compose up -d
 ```
 
-Postgres listens on `localhost:5432`. The compose file creates the database `job_tracker` with user `postgres` and password `postgres`. Those values are for this local Docker database only. Use different credentials anywhere else. `JWT_SECRET` and the SMTP password belong in `server/.env`, which is gitignored. Do not commit them.
+Postgres listens on `localhost:5432`. The compose file creates the database `job_tracker` with user `postgres` and password `postgres`. Those values are for this local Docker database only. Use different credentials anywhere else. `JWT_SECRET` and `BREVO_API_KEY` belong in `server/.env`, which is gitignored. Do not commit them.
 
 ### 2. Configure the backend
 
@@ -89,14 +89,11 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/job_tracker?schema=pu
 JWT_SECRET=replace-with-a-long-random-string
 JWT_EXPIRES_IN=15d
 
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USER=
-SMTP_PASSWORD=
+BREVO_API_KEY=
 SMTP_FROM=
 ```
 
-SMTP values are required at startup, because registration sends a verification code.
+`BREVO_API_KEY` is a Brevo API key. `SMTP_FROM` must be a sender address verified in Brevo. Registration sends the verification code through the Brevo API.
 
 From the repository root:
 

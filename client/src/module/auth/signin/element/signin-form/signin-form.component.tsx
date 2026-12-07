@@ -24,7 +24,11 @@ export const SigninFormComponent = () => {
   // return
   return (
     <>
-      <form onSubmit={thisService.onSubmit} className="flex flex-col gap-5">
+      <form
+        onSubmit={thisService.onSubmit}
+        autoComplete="off"
+        className="flex flex-col gap-5"
+      >
         <Controller
           control={thisService.control}
           name="email"
@@ -35,8 +39,10 @@ export const SigninFormComponent = () => {
               <Input
                 {...field}
                 placeholder={m.signin_form_email_placeholder()}
-                type={"email"}
+                type="email"
                 autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
               />
 
               <FieldError>{fieldState.error?.message}</FieldError>
@@ -59,7 +65,9 @@ export const SigninFormComponent = () => {
                   placeholder={m.signin_form_password_placeholder()}
                   type={isPasswordVisible ? "text" : "password"}
                   className="w-full pr-10"
-                  autoComplete="off"
+                  autoComplete="new-password"
+                  autoCorrect="off"
+                  spellCheck={false}
                 />
 
                 <button
