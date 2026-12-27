@@ -9,6 +9,7 @@ import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/monarch/palettes/purple.css";
 import "@fullcalendar/react/themes/monarch/theme.css";
 import { useCalendarGridService } from "./calendar-grid.service";
+import "./calendar-grid.css";
 
 const renderEventContent = (eventInfo: EventDisplayInfo) => {
   const company = eventInfo.event.extendedProps.company as string | undefined;
@@ -30,7 +31,6 @@ const CalendarGridComponent = () => {
       plugins={[themePlugin, dayGridPlugin]}
       initialView="dayGridMonth"
       locale={thisService.locale}
-      colorScheme={thisService.colorScheme}
       events={thisService.calendarEvents}
       displayEventTime={false}
       eventContent={renderEventContent}

@@ -1,0 +1,33 @@
+@media not print {
+  .dark {
+    --fc-monarch-primary: #d0bcff;
+    --fc-monarch-primary-foreground: #381e72;
+    --fc-monarch-primary-over: #d5c3ff;
+    --fc-monarch-primary-down: #d9caff;
+    --fc-monarch-secondary: #4f378b;
+    --fc-monarch-secondary-foreground: #eaddff;
+    --fc-monarch-secondary-over: #564191;
+    --fc-monarch-secondary-down: #5e4b97;
+    --fc-monarch-tertiary: #efb8c8;
+    --fc-monarch-tertiary-foreground: #492532;
+    --fc-monarch-tertiary-over: #f1bfcd;
+    --fc-monarch-tertiary-down: #f3c6d3;
+    --fc-monarch-event: var(--fc-monarch-primary);
+    --fc-monarch-event-contrast: var(--fc-monarch-primary-foreground);
+    --fc-monarch-highlight: #4f378b4d;
+    --fc-monarch-now: #f2b8b5;
+    --fc-monarch-selected: #ccc2dc;
+    --fc-monarch-selected-foreground: #332d41;
+    --fc-monarch-selected-over: #d1c8e0;
+    --fc-monarch-selected-down: #d6cee3;
+    --fc-monarch-outline: #ff8a9e;
+    --fc-monarch-popover: rgb(26 17 15);
+    --fc-monarch-popover-foreground: rgb(241 223 218);
+    --fc-monarch-background: #030712;
+    --fc-monarch-foreground: #ffffff;
+    --fc-monarch-faint-foreground: #898989;
+    --fc-monarch-muted-foreground: #b0b0b0;
+    --fc-monarch-border: #323036;
+    --fc-monarch-strong-border: #615d67;
+  }
+}

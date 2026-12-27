@@ -7,7 +7,6 @@ import { EApplicationEventStatus } from "@/shared/rest-api/interface";
 import { ERoutes } from "@/shared/routes";
 import type { DatesSetInfo } from "@fullcalendar/react";
 import deLocale from "@fullcalendar/react/locales/de";
-import { useTheme } from "next-themes";
 import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import {
@@ -22,7 +21,6 @@ const CALENDAR_EVENT_STATUSES = [
 
 export const useCalendarGridService = () => {
   const { locale = "en" } = useParams<{ locale: string }>();
-  const { resolvedTheme } = useTheme();
   const [range, setRange] = useState(getCurrentMonthRange);
   const calendarQuery = useGetCalendarEventsQuery({
     from: range.from,
@@ -75,7 +73,6 @@ export const useCalendarGridService = () => {
 
   return {
     calendarEvents,
-    colorScheme: resolvedTheme === "light" ? "light" : "dark",
     handleDatesSet,
     isError: calendarQuery.isError || calendarQuery.data?.success === false,
     isPending: calendarQuery.isPending,
