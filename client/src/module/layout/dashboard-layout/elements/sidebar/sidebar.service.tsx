@@ -28,14 +28,14 @@ export const useSidebarService = () => {
     });
   };
 
-  const toggleMenu = () => {
-    handleGlobalStore({ menu: !menu });
+  const setMenu = (isOpen: boolean) => {
+    handleGlobalStore({ menu: isOpen });
   };
 
   return {
     config: data?.data,
     toggleSidebar,
     menu,
-    toggleMenu,
+    setMenu,
   };
 };

@@ -77,16 +77,14 @@ export const SidebarComponent: FC<ISidebarComponentProps> = (props) => {
         {variant === "static" ? (
           <>{sideBarContent()}</>
         ) : (
-          <Drawer
+          <Drawer.Backdrop
             isOpen={thisService.menu}
-            onOpenChange={thisService.toggleMenu}
+            onOpenChange={thisService.setMenu}
           >
-            <Drawer.Backdrop>
-              <Drawer.Content placement="left">
-                {sideBarContent()}
-              </Drawer.Content>
-            </Drawer.Backdrop>
-          </Drawer>
+            <Drawer.Content placement="left">
+              {sideBarContent()}
+            </Drawer.Content>
+          </Drawer.Backdrop>
         )}
       </LazyMotion>
     </div>
