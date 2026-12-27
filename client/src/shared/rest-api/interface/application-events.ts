@@ -3,6 +3,7 @@ import { IApiResponse } from "./common";
 
 export enum EApplicationEventsApi {
   API_APPLICATION_EVENTS = "events",
+  API_CALENDAR_EVENTS = "events",
   API_UPCOMING_EVENTS = "events/upcoming",
 }
 
@@ -13,6 +14,7 @@ export enum EApplicationEventsKey {
   UPDATE_APPLICATION_EVENT_MUTATION = "update_application_event_mutation",
   DELETE_APPLICATION_EVENT_MUTATION = "delete_application_event_mutation",
   UPCOMING_EVENTS_QUERY = "upcoming_events_query",
+  CALENDAR_EVENTS_QUERY = "calendar_events_query",
 }
 
 export enum EApplicationEventStatus {
@@ -119,4 +121,25 @@ export interface IUpcomingEventsListDto {
 
 export interface IUpcomingEventsResponse extends IApiResponse {
   data: IUpcomingEventsListDto;
+}
+
+export interface ICalendarApplicationEventDto extends IApplicationEventDto {
+  company: string;
+  role: string;
+}
+
+export interface ICalendarEventsRequest {
+  from: string;
+  to: string;
+  type?: EApplicationEventType | EApplicationEventType[];
+  status?: EApplicationEventStatus | EApplicationEventStatus[];
+}
+
+export interface ICalendarEventsListDto {
+  items: ICalendarApplicationEventDto[];
+  totalItems: number;
+}
+
+export interface ICalendarEventsResponse extends IApiResponse {
+  data: ICalendarEventsListDto;
 }

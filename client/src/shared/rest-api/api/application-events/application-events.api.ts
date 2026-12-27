@@ -6,12 +6,22 @@ import {
   IApplicationEventResponse,
   IApplicationEventsRequest,
   IApplicationEventsResponse,
+  ICalendarEventsRequest,
+  ICalendarEventsResponse,
   ICreateApplicationEventRequest,
   IDeleteApplicationEventRequest,
   IUpcomingEventsRequest,
   IUpcomingEventsResponse,
   IUpdateApplicationEventRequest,
 } from "../../interface";
+
+const toSearchParam = (value?: string | string[]) => {
+  if (!value) {
+    return undefined;
+  }
+
+  return Array.isArray(value) ? value.join(",") : value;
+};
 
 // get application events api
 export const getApplicationEventsApi = async (
@@ -35,6 +45,28 @@ export const getUpcomingEventsApi = async (
     EApplicationEventsApi.API_UPCOMING_EVENTS,
     {
       searchParams: request as Record<string, string | number | boolean>,
+    },
+  );
+
+  return response.json();
+};
+
+// get calendar events api
+export const getCalendarEventsApi = async (
+  request: ICalendarEventsRequest,
+): Promise<ICalendarEventsResponse> => {
+  const type = toSearchParam(request.type);
+  const status = toSearchParam(request.status);
+
+  const response = await restApiFetcher.get(
+    EApplicationEventsApi.API_CALENDAR_EVENTS,
+    {
+      searchParams: {
+        from: request.from,
+        to: request.to,
+        ...(type && { type }),
+        ...(status && { status }),
+      },
     },
   );
 

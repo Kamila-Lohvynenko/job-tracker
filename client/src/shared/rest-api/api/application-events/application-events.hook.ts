@@ -4,6 +4,7 @@ import {
   EApplicationEventsKey,
   IApplicationEventRequest,
   IApplicationEventsRequest,
+  ICalendarEventsRequest,
   IUpcomingEventsRequest,
 } from "../../interface";
 import {
@@ -11,6 +12,7 @@ import {
   deleteApplicationEventApi,
   getApplicationEventApi,
   getApplicationEventsApi,
+  getCalendarEventsApi,
   getUpcomingEventsApi,
   updateApplicationEventApi,
 } from "./application-events.api";
@@ -41,6 +43,19 @@ const upcomingEventsQueryOptions = (request: IUpcomingEventsRequest) => {
 // get upcoming events query hook
 export const useGetUpcomingEventsQuery = (request: IUpcomingEventsRequest) => {
   return useQuery(upcomingEventsQueryOptions(request));
+};
+
+// calendar events query options
+const calendarEventsQueryOptions = (request: ICalendarEventsRequest) => {
+  return queryOptions({
+    queryKey: [EApplicationEventsKey.CALENDAR_EVENTS_QUERY, request],
+    queryFn: () => getCalendarEventsApi(request),
+  });
+};
+
+// get calendar events query hook
+export const useGetCalendarEventsQuery = (request: ICalendarEventsRequest) => {
+  return useQuery(calendarEventsQueryOptions(request));
 };
 
 // application event query options
