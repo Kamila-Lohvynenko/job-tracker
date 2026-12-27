@@ -11,6 +11,7 @@
     "machine-translate": "inlang machine translate --project project.inlang"
   },
   "dependencies": {
+    "@fullcalendar/react": "^7.2.0",
     "@gravity-ui/icons": "^2.18.0",
     "@heroui/react": "^3.0.4",
     "@heroui/styles": "^3.0.4",
@@ -28,6 +29,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-hook-form": "^7.76.0",
+    "temporal-polyfill": "^1.0.9",
     "zod": "^4.4.3",
     "zustand": "^5.0.14"
   },

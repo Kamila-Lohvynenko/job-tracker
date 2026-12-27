@@ -12,3 +12,10 @@ export const getCurrentMonthRange = () => {
     to: end.toISOString(),
   };
 };
+
+export const getInclusiveDateRange = (start: Date, end: Date) => {
+  return {
+    from: start.toISOString(),
+    to: new Date(end.getTime() - 1).toISOString(),
+  };
+};
