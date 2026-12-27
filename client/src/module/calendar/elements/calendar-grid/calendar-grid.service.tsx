@@ -1,12 +1,15 @@
 "use client";
 
+import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
+import { localizeHref } from "@/paraglide/runtime";
 import { useGetCalendarEventsQuery } from "@/shared/rest-api/api/application-events";
 import { EApplicationEventStatus } from "@/shared/rest-api/interface";
+import { ERoutes } from "@/shared/routes";
 import type { DatesSetInfo } from "@fullcalendar/react";
 import deLocale from "@fullcalendar/react/locales/de";
 import { useTheme } from "next-themes";
 import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   getCurrentMonthRange,
   getInclusiveDateRange,
@@ -42,17 +45,37 @@ export const useCalendarGridService = () => {
     });
   };
 
-  useEffect(() => {
-    if (!calendarQuery.data) {
-      return;
-    }
+  const calendarEvents = useMemo(() => {
+    const events = calendarQuery.data?.data?.items ?? [];
 
-    console.log("calendar events", calendarQuery.data);
+    return events.flatMap((event) => {
+      if (!event.eventDate) {
+        return [];
+      }
+
+      const eventConfig = APPLICATION_EVENT_CONFIG[event.type];
+
+      return [
+        {
+          id: event.id,
+          title: event.title,
+          start: event.eventDate,
+          url: localizeHref(`${ERoutes.APPLICATIONS}/${event.applicationId}`),
+          color: eventConfig.color,
+          contrastColor: eventConfig.textColor,
+          extendedProps: {
+            applicationId: event.applicationId,
+            company: event.company,
+            type: event.type,
+          },
+        },
+      ];
+    });
   }, [calendarQuery.data]);
 
   return {
+    calendarEvents,
     colorScheme: resolvedTheme === "light" ? "light" : "dark",
-    events: calendarQuery.data?.data?.items ?? [],
     handleDatesSet,
     isError: calendarQuery.isError || calendarQuery.data?.success === false,
     isPending: calendarQuery.isPending,

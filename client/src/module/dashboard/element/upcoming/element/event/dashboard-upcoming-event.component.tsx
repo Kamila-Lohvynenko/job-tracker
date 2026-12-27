@@ -1,6 +1,6 @@
 "use client";
 
-import { APPLICATION_EVENT_CONFIG } from "@/module/application/constant";
+import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
 import { IUpcomingApplicationEventDto } from "@/shared/rest-api/interface";
 import { formatDate } from "@/shared/utils";
 import Link from "next/link";

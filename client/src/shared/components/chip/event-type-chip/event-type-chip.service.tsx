@@ -1,6 +1,6 @@
 import { CSSProperties } from "react";
 
-import { APPLICATION_EVENT_CONFIG } from "@/module/application/constant";
+import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
 import { EApplicationEventType } from "@/shared/rest-api/interface";
 
 const STATUS_BG_OPACITY = 12;

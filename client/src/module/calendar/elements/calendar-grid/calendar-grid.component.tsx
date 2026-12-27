@@ -3,11 +3,24 @@
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import themePlugin from "@fullcalendar/react/themes/monarch";
+import type { EventDisplayInfo } from "@fullcalendar/react";
 
 import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/monarch/palettes/purple.css";
 import "@fullcalendar/react/themes/monarch/theme.css";
 import { useCalendarGridService } from "./calendar-grid.service";
+
+const renderEventContent = (eventInfo: EventDisplayInfo) => {
+  const company = eventInfo.event.extendedProps.company as string | undefined;
+
+  return (
+    <div className="min-w-0 overflow-hidden px-1 leading-tight">
+      <div className="truncate text-xs font-medium">{eventInfo.event.title}</div>
+
+      {company && <div className="truncate text-[10px] opacity-80">{company}</div>}
+    </div>
+  );
+};
 
 const CalendarGridComponent = () => {
   const thisService = useCalendarGridService();
@@ -18,6 +31,9 @@ const CalendarGridComponent = () => {
       initialView="dayGridMonth"
       locale={thisService.locale}
       colorScheme={thisService.colorScheme}
+      events={thisService.calendarEvents}
+      displayEventTime={false}
+      eventContent={renderEventContent}
       headerToolbar={{
         start: "prev,next today",
         center: "title",

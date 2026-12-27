@@ -9,7 +9,7 @@ import { formatDate } from "@/shared/utils";
 
 import { IApplicationEventDto } from "@/shared/rest-api/interface/application-events";
 
-import { APPLICATION_EVENT_CONFIG } from "@/module/application/constant";
+import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
 import { ApplicationEventsListCardService } from "./application-events-list-card.service";
 
 import { EventStatusChipComponent } from "@/shared/components/chip/event-status";
