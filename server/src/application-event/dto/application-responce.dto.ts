@@ -29,3 +29,13 @@ export class UpcomingApplicationEventsResponseDto {
   items: UpcomingApplicationEventResponseDto[];
   totalItems: number;
 }
+
+export class CalendarApplicationEventResponseDto extends ApplicationEventResponseDto {
+  company: string;
+  role: string;
+}
+
+export class CalendarApplicationEventsResponseDto {
+  items: CalendarApplicationEventResponseDto[];
+  totalItems: number;
+}

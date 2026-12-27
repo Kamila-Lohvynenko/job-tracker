@@ -8,8 +8,10 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import {
   ApplicationEventResponseDto,
   ApplicationEventsResponseDto,
+  CalendarApplicationEventsResponseDto,
   UpcomingApplicationEventsResponseDto,
 } from './dto/application-responce.dto.js';
+import { CalendarEventsQueryDto } from './dto/calendar-events-query.dto.js';
 import { CreateApplicationEventDto } from './dto/create-application-event.dto.js';
 import { UpcomingEventsQueryDto } from './dto/upcoming-events-query.dto.js';
 import { UpdateApplicationEventDto } from './dto/update-application-event.dto.js';
@@ -86,6 +88,45 @@ export class ApplicationEventService {
         where,
         orderBy: { eventDate: 'asc' },
         take: query.limit,
+        select: {
+          ...applicationEventSelect,
+          application: {
+            select: { company: true, role: true },
+          },
+        },
+      }),
+      this.prismaService.applicationEvent.count({ where }),
+    ]);
+
+    return {
+      items: events.map(({ application, ...event }) => ({
+        ...event,
+        company: application.company,
+        role: application.role,
+      })),
+      totalItems,
+    };
+  }
+
+  async getCalendarEvents(
+    userId: string,
+    query: CalendarEventsQueryDto,
+  ): Promise<CalendarApplicationEventsResponseDto> {
+    const where = {
+      userId,
+      eventDate: {
+        not: null,
+        gte: new Date(query.from),
+        lte: new Date(query.to),
+      },
+      ...(query.type?.length && { type: { in: query.type } }),
+      ...(query.status?.length && { status: { in: query.status } }),
+    };
+
+    const [events, totalItems] = await Promise.all([
+      this.prismaService.applicationEvent.findMany({
+        where,
+        orderBy: { eventDate: 'asc' },
         select: {
           ...applicationEventSelect,
           application: {
