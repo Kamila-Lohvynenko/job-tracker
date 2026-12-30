@@ -31,7 +31,7 @@ export const SidebarComponent: FC<ISidebarComponentProps> = (props) => {
       <>
         <Card
           className={cn(
-            "rounded-none bg-background-soft flex flex-col justify-between",
+            "h-full rounded-none bg-background-soft flex flex-col justify-between",
             isCollapsed ? "w-18" : "w-64",
           )}
         >
@@ -72,7 +72,7 @@ export const SidebarComponent: FC<ISidebarComponentProps> = (props) => {
   };
 
   return (
-    <div className={cn("flex gap-4 h-screen", className)}>
+    <div className={cn("flex h-full gap-4", className)}>
       <LazyMotion features={domAnimation}>
         {variant === "static" ? (
           <>{sideBarContent()}</>

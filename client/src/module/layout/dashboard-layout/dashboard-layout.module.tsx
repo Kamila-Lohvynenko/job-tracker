@@ -18,17 +18,17 @@ const DashboardLayoutModule: FC<Readonly<IDashboardLayoutModuleProps>> = async (
   // return
   return (
     <HydrationBoundary state={dehydrate(thisService.queryClient)}>
-      <div className="relative h-dvh w-full bg-surface">
-        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 w-full h-full">
+      <div className="relative h-dvh w-full overflow-hidden bg-surface">
+        <div className="grid h-full min-h-0 w-full grid-cols-1 gap-4 md:grid-cols-[auto_1fr]">
           <SidebarComponent
             variant="static"
             className="hidden md:flex gap-0!"
           />
 
-          <div>
+          <div className="flex min-h-0 flex-col overflow-hidden">
             <HeaderComponent />
 
-            {children}
+            <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
           </div>
         </div>
 
