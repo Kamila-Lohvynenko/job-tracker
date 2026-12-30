@@ -3,7 +3,10 @@
 import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
 import { localizeHref } from "@/paraglide/runtime";
 import { useGetCalendarEventsQuery } from "@/shared/rest-api/api/application-events";
-import { EApplicationEventStatus } from "@/shared/rest-api/interface";
+import {
+  EApplicationEventStatus,
+  EApplicationEventType,
+} from "@/shared/rest-api/interface";
 import { ERoutes } from "@/shared/routes";
 import type { DatesSetInfo } from "@fullcalendar/react";
 import deLocale from "@fullcalendar/react/locales/de";
@@ -34,6 +37,10 @@ export const useCalendarGridService = () => {
     searchParams.get("from"),
     searchParams.get("to"),
   );
+  const typeParam = searchParams.get("type");
+  const type = typeParam
+    ? (typeParam.split(",") as EApplicationEventType[])
+    : undefined;
   const initialDate = useMemo(
     () => getCalendarDateFromRange(range.from, range.to),
     [],
@@ -42,6 +49,7 @@ export const useCalendarGridService = () => {
     from: range.from,
     to: range.to,
     status: CALENDAR_EVENT_STATUSES,
+    type,
   });
 
   const handleDatesSet = (info: DatesSetInfo) => {
