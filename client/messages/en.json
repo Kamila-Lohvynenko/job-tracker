@@ -234,6 +234,7 @@
   "dashboard_upcoming_empty": "No upcoming events",
 
   "calendar_page_title": "Calendar",
+  "calendar_show_cancelled": "Show cancelled",
   "analytics_page_title": "Analytics",
   "coming_soon_title": "Coming soon",
   "coming_soon_description": "This page is still in the works."

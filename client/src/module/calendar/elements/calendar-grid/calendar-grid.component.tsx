@@ -1,5 +1,7 @@
 "use client";
 
+import { EApplicationEventStatus } from "@/shared/rest-api/interface";
+import { cn } from "@/shared/utils";
 import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import themePlugin from "@fullcalendar/react/themes/monarch";
@@ -13,9 +15,16 @@ import "./calendar-grid.css";
 
 const renderEventContent = (eventInfo: EventDisplayInfo) => {
   const company = eventInfo.event.extendedProps.company as string | undefined;
+  const isCancelled =
+    eventInfo.event.extendedProps.status === EApplicationEventStatus.CANCELLED;
 
   return (
-    <div className="min-w-0 overflow-hidden px-1 leading-tight">
+    <div
+      className={cn(
+        "min-w-0 overflow-hidden px-1 leading-tight",
+        isCancelled && "line-through opacity-70",
+      )}
+    >
       <div className="truncate text-xs font-medium">{eventInfo.event.title}</div>
 
       {company && <div className="truncate text-[10px] opacity-80">{company}</div>}

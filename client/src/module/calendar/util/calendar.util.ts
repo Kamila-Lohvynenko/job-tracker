@@ -1,3 +1,19 @@
+import { EApplicationEventStatus } from "@/shared/rest-api/interface";
+
+export const CALENDAR_SHOW_CANCELLED_PARAM = "cancelled";
+
+export const getShowCancelledFromSearchParams = (value: string | null) =>
+  value === "true";
+
+export const getCalendarEventStatuses = (showCancelled: boolean) =>
+  showCancelled
+    ? [
+        EApplicationEventStatus.SCHEDULED,
+        EApplicationEventStatus.COMPLETED,
+        EApplicationEventStatus.CANCELLED,
+      ]
+    : [EApplicationEventStatus.SCHEDULED, EApplicationEventStatus.COMPLETED];
+
 export const getCurrentMonthRange = () => {
   const now = new Date();
 

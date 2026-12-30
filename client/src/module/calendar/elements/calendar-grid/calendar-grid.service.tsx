@@ -3,10 +3,7 @@
 import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
 import { localizeHref } from "@/paraglide/runtime";
 import { useGetCalendarEventsQuery } from "@/shared/rest-api/api/application-events";
-import {
-  EApplicationEventStatus,
-  EApplicationEventType,
-} from "@/shared/rest-api/interface";
+import { EApplicationEventType } from "@/shared/rest-api/interface";
 import { ERoutes } from "@/shared/routes";
 import { getApplicationEventDisplayTitle } from "@/shared/utils";
 import type { DatesSetInfo } from "@fullcalendar/react";
@@ -19,15 +16,13 @@ import {
 } from "next/navigation";
 import { useMemo } from "react";
 import {
+  CALENDAR_SHOW_CANCELLED_PARAM,
   getCalendarDateFromRange,
+  getCalendarEventStatuses,
   getCalendarRangeFromSearchParams,
   getInclusiveDateRange,
+  getShowCancelledFromSearchParams,
 } from "../../util/calendar.util";
-
-const CALENDAR_EVENT_STATUSES = [
-  EApplicationEventStatus.SCHEDULED,
-  EApplicationEventStatus.COMPLETED,
-];
 
 export const useCalendarGridService = () => {
   const { locale = "en" } = useParams<{ locale: string }>();
@@ -42,6 +37,9 @@ export const useCalendarGridService = () => {
   const type = typeParam
     ? (typeParam.split(",") as EApplicationEventType[])
     : undefined;
+  const showCancelled = getShowCancelledFromSearchParams(
+    searchParams.get(CALENDAR_SHOW_CANCELLED_PARAM),
+  );
   const initialDate = useMemo(
     () => getCalendarDateFromRange(range.from, range.to),
     [],
@@ -49,7 +47,7 @@ export const useCalendarGridService = () => {
   const calendarQuery = useGetCalendarEventsQuery({
     from: range.from,
     to: range.to,
-    status: CALENDAR_EVENT_STATUSES,
+    status: getCalendarEventStatuses(showCancelled),
     type,
   });
 
@@ -92,6 +90,7 @@ export const useCalendarGridService = () => {
             applicationId: event.applicationId,
             company: event.company,
             type: event.type,
+            status: event.status,
           },
         },
       ];

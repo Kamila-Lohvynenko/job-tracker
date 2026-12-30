@@ -1,6 +1,10 @@
 import { useQuerySearchParams } from "@/pkg/hook/query-search-params.hook";
 import { EApplicationEventType } from "@/shared/rest-api/interface";
 import { useMemo } from "react";
+import {
+  CALENDAR_SHOW_CANCELLED_PARAM,
+  getShowCancelledFromSearchParams,
+} from "../../util/calendar.util";
 
 function parseTypeFilter(searchParams: URLSearchParams): EApplicationEventType[] {
   const type = searchParams.get("type");
@@ -14,6 +18,9 @@ export function useCalendarFilterService() {
   const selectedTypes = useMemo(
     () => parseTypeFilter(searchParams),
     [searchParams],
+  );
+  const showCancelled = getShowCancelledFromSearchParams(
+    searchParams.get(CALENDAR_SHOW_CANCELLED_PARAM),
   );
 
   const handleTypeChangeImmediate = (type: EApplicationEventType) => {
@@ -29,8 +36,19 @@ export function useCalendarFilterService() {
     ]);
   };
 
+  const handleShowCancelledChange = (isSelected: boolean) => {
+    changeQuery([
+      {
+        name: CALENDAR_SHOW_CANCELLED_PARAM,
+        value: isSelected ? "true" : undefined,
+      },
+    ]);
+  };
+
   return {
     selectedTypes,
+    showCancelled,
     handleTypeChangeImmediate,
+    handleShowCancelledChange,
   };
 }
