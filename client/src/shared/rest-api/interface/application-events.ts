@@ -45,7 +45,7 @@ export interface IApplicationEventDto {
   applicationId: string;
   type: EApplicationEventType;
   status: EApplicationEventStatus;
-  title: string;
+  title: string | null;
   description: string | null;
   eventDate: string | null;
   createdAt: string;
@@ -84,7 +84,7 @@ export interface ICreateApplicationEventRequest {
   data: {
     type: EApplicationEventType;
     status: EApplicationEventStatus;
-    title: string;
+    title?: string;
     description?: string;
     eventDate: string;
     updateApplicationStatus?: boolean;

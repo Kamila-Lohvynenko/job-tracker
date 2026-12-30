@@ -12,7 +12,7 @@ export const createApplicationEventSchema = () =>
 
     status: z.nativeEnum(EApplicationEventStatus),
 
-    title: z.string().min(1, m.common_required()),
+    title: z.string(),
 
     description: z.string(),
 

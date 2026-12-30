@@ -125,7 +125,7 @@ const ApplicationEventFormComponent = () => {
         control={thisService.control}
         name="title"
         render={({ field, fieldState }) => (
-          <TextField isInvalid={fieldState.invalid} isRequired>
+          <TextField isInvalid={fieldState.invalid}>
             <Label className="text-sm font-medium">
               {m.application_event_modal_title_label()}
             </Label>

@@ -88,7 +88,7 @@ model ApplicationEvent {
   type          ApplicationEventType
   status        ApplicationEventStatus @default(COMPLETED)
 
-  title         String
+  title         String?
   description   String?
   eventDate     DateTime?
 

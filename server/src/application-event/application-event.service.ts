@@ -32,6 +32,12 @@ const applicationStatusByEventType: Partial<
   [ApplicationEventType.WITHDRAWN]: ApplicationStatus.WITHDRAWN,
 };
 
+const normalizeTitle = (title?: string | null) => {
+  const trimmedTitle = title?.trim();
+
+  return trimmedTitle ? trimmedTitle : null;
+};
+
 const applicationEventSelect = {
   id: true,
   applicationId: true,
@@ -185,7 +191,7 @@ export class ApplicationEventService {
         data: {
           userId,
           applicationId,
-          title: data.title,
+          title: normalizeTitle(data.title),
           type: data.type,
           ...(data.status && { status: data.status }),
           ...(data.description !== undefined && {
@@ -237,7 +243,7 @@ export class ApplicationEventService {
         data: {
           ...(data.type && { type: data.type }),
           ...(data.status && { status: data.status }),
-          ...(data.title !== undefined && { title: data.title }),
+          ...(data.title !== undefined && { title: normalizeTitle(data.title) }),
           ...(data.description !== undefined && {
             description: data.description,
           }),

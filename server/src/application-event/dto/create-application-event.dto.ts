@@ -18,8 +18,9 @@ export class CreateApplicationEventDto {
   @IsEnum(ApplicationEventStatus)
   status?: ApplicationEventStatus;
 
+  @IsOptional()
   @IsString()
-  title: string;
+  title?: string;
 
   @IsOptional()
   @IsString()

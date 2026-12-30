@@ -1,6 +1,6 @@
 import { useApplicationStore } from "@/module/application/application.store";
-import { eventTypeLabelMap } from "@/shared/constant";
 import { IApplicationEventDto } from "@/shared/rest-api/interface";
+import { getApplicationEventDisplayTitle } from "@/shared/utils";
 
 export const ApplicationEventsListCardService = (
   applicationEvent: IApplicationEventDto,
@@ -25,6 +25,9 @@ export const ApplicationEventsListCardService = (
   return {
     openEditModal,
     openDeleteModal,
-    typeLabel: eventTypeLabelMap[applicationEvent.type](),
+    typeLabel: getApplicationEventDisplayTitle(
+      applicationEvent.title,
+      applicationEvent.type,
+    ),
   };
 };

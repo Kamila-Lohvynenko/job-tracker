@@ -41,7 +41,7 @@ const createDefaultValues = (): ApplicationEventSchema => ({
 const toFormValues = (event: IApplicationEventDto): ApplicationEventSchema => ({
   type: event.type,
   status: event.status,
-  title: event.title,
+  title: event.title ?? "",
   description: event.description ?? "",
   eventDate: event.eventDate
     ? parseAbsoluteToLocal(event.eventDate)
@@ -83,7 +83,7 @@ export function useApplicationEventFormService() {
     const payload = {
       type: data.type,
       status: data.status,
-      title: data.title,
+      title: data.title.trim(),
       description: data.description || undefined,
       eventDate: data.eventDate.toDate(getLocalTimeZone()).toISOString(),
       updateApplicationStatus: data.updateApplicationStatus,

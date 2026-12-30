@@ -8,6 +8,7 @@ import {
   EApplicationEventType,
 } from "@/shared/rest-api/interface";
 import { ERoutes } from "@/shared/routes";
+import { getApplicationEventDisplayTitle } from "@/shared/utils";
 import type { DatesSetInfo } from "@fullcalendar/react";
 import deLocale from "@fullcalendar/react/locales/de";
 import {
@@ -82,7 +83,7 @@ export const useCalendarGridService = () => {
       return [
         {
           id: event.id,
-          title: event.title,
+          title: getApplicationEventDisplayTitle(event.title, event.type),
           start: event.eventDate,
           url: localizeHref(`${ERoutes.APPLICATIONS}/${event.applicationId}`),
           color: eventConfig.color,

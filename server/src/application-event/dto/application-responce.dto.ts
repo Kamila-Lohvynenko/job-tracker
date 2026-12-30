@@ -8,7 +8,7 @@ export class ApplicationEventResponseDto {
   applicationId: string;
   type: ApplicationEventType;
   status: ApplicationEventStatus;
-  title: string;
+  title: string | null;
   description: string | null;
   eventDate: Date | null;
   createdAt: Date;

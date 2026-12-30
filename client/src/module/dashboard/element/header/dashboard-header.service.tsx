@@ -5,7 +5,7 @@ import * as m from "@/paraglide/messages";
 import { useGetUpcomingEventsQuery } from "@/shared/rest-api/api/application-events";
 import { useGetApplicationsSummaryQuery } from "@/shared/rest-api/api/applications";
 import { useGetUserQuery } from "@/shared/rest-api/api/user";
-import { formatDate } from "@/shared/utils";
+import { formatDate, getApplicationEventDisplayTitle } from "@/shared/utils";
 import { useParams } from "next/navigation";
 import {
   getCurrentWeekRange,
@@ -42,7 +42,10 @@ export const useDashboardHeaderService = () => {
       ? nextEvent && nextDate
         ? m.dashboard_summary_with_next({
             count: String(active),
-            title: nextEvent.title,
+            title: getApplicationEventDisplayTitle(
+              nextEvent.title,
+              nextEvent.type,
+            ),
             company: nextEvent.company,
             date: nextDate,
           })

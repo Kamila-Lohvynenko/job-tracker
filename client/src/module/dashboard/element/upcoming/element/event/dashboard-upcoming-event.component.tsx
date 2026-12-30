@@ -2,7 +2,7 @@
 
 import { APPLICATION_EVENT_CONFIG } from "@/shared/constant";
 import { IUpcomingApplicationEventDto } from "@/shared/rest-api/interface";
-import { formatDate } from "@/shared/utils";
+import { formatDate, getApplicationEventDisplayTitle } from "@/shared/utils";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
@@ -34,7 +34,9 @@ const DashboardUpcomingEventComponent = (
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-medium">{event.title}</p>
+          <p className="truncate text-sm font-medium">
+            {getApplicationEventDisplayTitle(event.title, event.type)}
+          </p>
           <p className="truncate text-xs text-foreground-subtle">
             {event.company} · {event.role}
           </p>
