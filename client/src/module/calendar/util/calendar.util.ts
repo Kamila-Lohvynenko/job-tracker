@@ -19,3 +19,33 @@ export const getInclusiveDateRange = (start: Date, end: Date) => {
     to: new Date(end.getTime() - 1).toISOString(),
   };
 };
+
+const isValidDate = (value: string) => !Number.isNaN(new Date(value).getTime());
+
+export const getCalendarRangeFromSearchParams = (
+  from: string | null,
+  to: string | null,
+) => {
+  if (!from || !to || !isValidDate(from) || !isValidDate(to)) {
+    return getCurrentMonthRange();
+  }
+
+  const fromDate = new Date(from);
+  const toDate = new Date(to);
+
+  if (fromDate > toDate) {
+    return getCurrentMonthRange();
+  }
+
+  return {
+    from: fromDate.toISOString(),
+    to: toDate.toISOString(),
+  };
+};
+
+export const getCalendarDateFromRange = (from: string, to: string) => {
+  const fromMs = new Date(from).getTime();
+  const toMs = new Date(to).getTime();
+
+  return new Date((fromMs + toMs) / 2);
+};

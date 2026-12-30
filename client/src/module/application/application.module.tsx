@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { useApplicationService } from "./application.service";
 import { ApplicationHeaderComponent } from "./element/header";
 import { ApplicationEventModalComponent } from "./element/modals/application-event";
@@ -18,7 +19,9 @@ function ApplicationModule() {
 
       <ApplicationTopComponent applicationId={applicationId} />
 
-      <ApplicationTabsComponent />
+      <Suspense>
+        <ApplicationTabsComponent />
+      </Suspense>
 
       <ApplicationEventModalComponent />
 

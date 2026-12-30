@@ -7,10 +7,16 @@ import { EApplicationEventStatus } from "@/shared/rest-api/interface";
 import { ERoutes } from "@/shared/routes";
 import type { DatesSetInfo } from "@fullcalendar/react";
 import deLocale from "@fullcalendar/react/locales/de";
-import { useParams } from "next/navigation";
-import { useMemo, useState } from "react";
 import {
-  getCurrentMonthRange,
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
+import { useMemo } from "react";
+import {
+  getCalendarDateFromRange,
+  getCalendarRangeFromSearchParams,
   getInclusiveDateRange,
 } from "../../util/calendar.util";
 
@@ -21,7 +27,17 @@ const CALENDAR_EVENT_STATUSES = [
 
 export const useCalendarGridService = () => {
   const { locale = "en" } = useParams<{ locale: string }>();
-  const [range, setRange] = useState(getCurrentMonthRange);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const range = getCalendarRangeFromSearchParams(
+    searchParams.get("from"),
+    searchParams.get("to"),
+  );
+  const initialDate = useMemo(
+    () => getCalendarDateFromRange(range.from, range.to),
+    [],
+  );
   const calendarQuery = useGetCalendarEventsQuery({
     from: range.from,
     to: range.to,
@@ -30,17 +46,19 @@ export const useCalendarGridService = () => {
 
   const handleDatesSet = (info: DatesSetInfo) => {
     const nextRange = getInclusiveDateRange(info.start, info.end);
+    const params = new URLSearchParams(window.location.search);
 
-    setRange((currentRange) => {
-      if (
-        currentRange.from === nextRange.from &&
-        currentRange.to === nextRange.to
-      ) {
-        return currentRange;
-      }
+    if (
+      params.get("from") === nextRange.from &&
+      params.get("to") === nextRange.to
+    ) {
+      return;
+    }
 
-      return nextRange;
-    });
+    params.set("from", nextRange.from);
+    params.set("to", nextRange.to);
+
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
   const calendarEvents = useMemo(() => {
@@ -74,6 +92,7 @@ export const useCalendarGridService = () => {
   return {
     calendarEvents,
     handleDatesSet,
+    initialDate,
     isError: calendarQuery.isError || calendarQuery.data?.success === false,
     isPending: calendarQuery.isPending,
     locale: locale === "de" ? deLocale : "en",

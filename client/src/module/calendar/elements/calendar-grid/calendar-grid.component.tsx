@@ -30,6 +30,7 @@ const CalendarGridComponent = () => {
     <FullCalendar
       plugins={[themePlugin, dayGridPlugin]}
       initialView="dayGridMonth"
+      initialDate={thisService.initialDate}
       locale={thisService.locale}
       events={thisService.calendarEvents}
       displayEventTime={false}

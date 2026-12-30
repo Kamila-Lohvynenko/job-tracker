@@ -1,22 +1,22 @@
 "use client";
 
 import * as m from "@/paraglide/messages";
-import { useState } from "react";
 
 import { Tabs } from "@heroui/react";
 import { APPLICATION_TABS } from "../../constant";
+import { useApplicationTabsService } from "./application-tabs.service";
 import { ApplicationOverviewTabComponent } from "./element/overview";
 import { ApplicationTimelineTabComponent } from "./element/timeline";
 
 const ApplicationTabsComponent = () => {
-  const [activeTab, setActiveTab] = useState<string>(APPLICATION_TABS[0].id);
+  const thisService = useApplicationTabsService();
 
   return (
     <Tabs
       className="mt-4 w-full"
       variant="secondary"
-      selectedKey={activeTab}
-      onSelectionChange={(key) => setActiveTab(key as string)}
+      selectedKey={thisService.activeTab}
+      onSelectionChange={thisService.handleTabChange}
     >
       <Tabs.ListContainer className="w-full">
         <Tabs.List aria-label={m.application_tabs_aria_label()} className="w-full">
