@@ -24,7 +24,7 @@ export const SidebarComponent: FC<ISidebarComponentProps> = (props) => {
   const thisService = useSidebarService();
   const { config } = thisService;
 
-  const sideBarContent = () => {
+  const sideBarContent = (onNavigate?: () => void) => {
     const isCollapsed = !config?.isSidebarOpen && variant === "static";
 
     return (
@@ -61,6 +61,7 @@ export const SidebarComponent: FC<ISidebarComponentProps> = (props) => {
                 key={item.href}
                 item={item}
                 isCollapsed={isCollapsed}
+                onNavigate={onNavigate}
               />
             ))}
           </div>
@@ -82,7 +83,12 @@ export const SidebarComponent: FC<ISidebarComponentProps> = (props) => {
             onOpenChange={thisService.setMenu}
           >
             <Drawer.Content placement="left">
-              {sideBarContent()}
+              <Drawer.Dialog
+                aria-label="Navigation"
+                className="h-full w-auto rounded-none p-0"
+              >
+                {sideBarContent(() => thisService.setMenu(false))}
+              </Drawer.Dialog>
             </Drawer.Content>
           </Drawer.Backdrop>
         )}

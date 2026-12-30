@@ -11,11 +11,12 @@ interface ISidebarItemComponentProps {
     icon: React.ReactNode;
   };
   isCollapsed: boolean;
+  onNavigate?: () => void;
 }
 
 // component
 export const SidebarItemComponent: FC<ISidebarItemComponentProps> = (props) => {
-  const { item, isCollapsed } = props;
+  const { item, isCollapsed, onNavigate } = props;
   const pathname = usePathname();
 
   const isActive = pathname.includes(item.href);
@@ -25,6 +26,7 @@ export const SidebarItemComponent: FC<ISidebarItemComponentProps> = (props) => {
     <div>
       <NextLink
         href={item.href}
+        onClick={onNavigate}
         className={cn(
           "flex items-center gap-4 py-3 px-2 text-foreground-subtle hover:bg-surface-muted rounded-md",
           isActive && "text-primary",
